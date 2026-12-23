@@ -1,0 +1,88 @@
+/* Local MADE90 controls, GPL-3.0. All new rules are scoped to this model. */
+:root{--idle-swatch:#3ca8ff}
+.idle-dot{display:inline-block;flex:0 0 9px;width:9px;height:9px;background:var(--idle-swatch);box-shadow:0 0 10px color-mix(in srgb,var(--idle-swatch) 52%,transparent);border-radius:50%;border:1px solid #ffffff40}
+#idleNav .idle-dot{margin-left:auto}
+#idleNav.active .idle-dot{outline:1px solid #ffffffab;outline-offset:2px}
+#idleShortcut{display:flex;align-items:center;gap:9px;font-size:12px;white-space:nowrap;padding:8px 11px;border:1px solid #36547b;border-radius:9px;background:#142640;color:#d7e8ff}
+#idleShortcut:hover{background:#213956;border-color:#6083b6}
+#idleShortcut i{font-size:10px;color:#adc8eb}
+.content.idle-open .preview-actions,.idle-open #reset,#idlePanel [hidden]{display:none!important}
+.content.idle-open .preview{display:flex;align-items:center;gap:16px;padding:13px 21px}
+.content.idle-open .preview .cardhead{flex:1;min-width:155px}
+.content.idle-open .preview h2 small{display:block;margin:4px 0 8px}
+.content.idle-open .preview .stage{margin-top:0;flex:0 1 63%;min-width:0;padding:11px 18px}
+.content.idle-open .deck{width:min(100%,420px)}
+.content.idle-open .preview #frameStatus{font-size:12px}
+.content.idle-open #controls>.card{padding:0 22px}
+#idlePanel,#idlePanel button{font-family:var(--font)}
+#idlePanel p{color:#9fb1c8;font-size:12px;line-height:1.5;margin-top:3px}
+.idle-mode-bar,.idle-heading,.idle-slider,.idle-custom-row,.idle-bottom,#idleLink,.idle-custom{display:flex;align-items:center;gap:12px}
+.idle-mode-bar,.idle-heading,.idle-slider{justify-content:space-between}
+.idle-mode-bar{padding:16px 0 15px}
+.idle-modes{border:1px solid #2e405b;border-radius:11px;display:flex;padding:3px;background:#0d1626;flex:none}
+.idle-modes button{font-size:13px;border:none;background:none;min-width:75px;color:#b5c4d9;padding:8px 14px;border-radius:8px;transition:background .16s}
+.idle-modes button:hover{background:#233752}
+.idle-modes button[aria-pressed=true]{background:#376fe5;color:#fff;box-shadow:0 2px 8px #03091242}
+.idle-palette{padding:12px 0 14px;border-block:1px solid var(--line)}
+#idleLink{font-size:13px;gap:10px;background:none;color:#ccddf1;border:0;padding:4px 0}
+#idleLink:hover{color:#fff}
+#idleLink[aria-checked=true] .switch-track{background:#427ef9}
+#idleLink[aria-checked=true] .switch-track:after{left:16px}
+.idle-swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:11px 0 12px}
+.idle-choice{display:flex;justify-content:center;align-items:center;gap:6px;position:relative;padding:13px 4px;border-radius:10px;font-size:13px;white-space:nowrap;background:color-mix(in srgb,var(--sample) 8%,#111b2c);border:1px solid color-mix(in srgb,var(--sample) 19%,#182439);transition:background .15s,border-color .15s}
+.idle-choice span{flex:none;width:14px;height:14px;background:var(--sample);border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff26,0 0 12px color-mix(in srgb,var(--sample) 34%,transparent)}
+.idle-choice b{font:600 12px "Segoe UI";color:color-mix(in srgb,var(--sample) 60%,white)}
+.idle-choice svg{position:absolute;right:3px;top:3px;width:12px;height:12px;stroke:var(--sample);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;visibility:hidden}
+.idle-choice:hover,.idle-choice[aria-pressed=true]{border-color:var(--sample);background:color-mix(in srgb,var(--sample) 18%,#142236)}
+.idle-choice[aria-pressed=true] svg{visibility:visible}
+.idle-custom-row{font-size:12px;gap:9px;flex-wrap:wrap}
+.idle-custom{gap:9px;color:#c6d6ec}
+#idleHex,#idlePicker,.idle-range output{border-radius:7px;border:1px solid #324560;background:#101a2a;color:#d4e5fc}
+#idleHex{font:13px Consolas,monospace;padding:6px;width:83px;text-align:center}
+#idlePicker{padding:3px;cursor:pointer;width:40px;height:29px}
+#idlePicker::-webkit-color-swatch-wrapper{padding:0}
+#idlePicker::-webkit-color-swatch{border:0;border-radius:4px}
+#idlePicker:disabled,#idleHex:disabled{cursor:default;opacity:.6}
+#idlePanel #idleInfo{margin:0 0 0 6px}
+.idle-parameters{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.idle-slider{min-width:0;padding:15px 0;display:block}
+.idle-slider>div:first-child{display:flex;align-items:baseline;gap:10px}
+.idle-slider label{font-weight:600;font-size:14px;white-space:nowrap}
+.idle-slider:nth-child(n+3){border-top:1px solid var(--line)}
+.idle-range{display:grid;grid-template-columns:minmax(60px,1fr) 64px;align-items:center;gap:18px;margin-top:9px}
+.idle-range output{padding:5px;font:600 13px "Segoe UI",var(--font);text-align:center}
+.idle-range input[type=range]{height:6px;margin:0;background:linear-gradient(to right,#548cff var(--pct),#31425c var(--pct));box-shadow:0 0 0 5px transparent}
+.idle-range input[type=range]::-webkit-slider-thumb{background:#edf5ff;width:15px;height:15px;border:2px solid #97bcff}
+.idle-range input:disabled{cursor:default}
+.idle-slider.idle-inactive{opacity:.48}
+.idle-bottom{padding:12px 0;border-top:1px solid var(--line);font-size:12px;color:#a6bdd9}
+#idleNotice.idle-warning{color:#ffbe82}
+#idleDefault{margin-left:auto}
+#idlePanel .quiet{background:#1b2a40;border-color:#324862;color:#d4e5fb}
+#idlePanel .quiet:hover{background:#284265}
+@media(max-width:1100px){
+ .idle-swatches{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .idle-choice{padding:10px 4px}
+ .idle-slider>div:first-child{display:block}
+ .idle-parameters{gap:0 22px}
+ .content.idle-open .preview .stage{padding:9px 12px}
+ .preview-actions{flex-wrap:wrap;justify-content:flex-end}
+ .preview .cardhead{flex-wrap:wrap}
+}
+@media(max-width:850px){
+ .idle-modes button{min-width:53px;padding:7px}
+ .content.idle-open #controls>.card,.content.idle-open .preview{padding-inline:15px}
+ .content.idle-open .preview{gap:10px}
+ .content.idle-open .preview .cardhead{min-width:128px}
+ .content.idle-open .preview h2{font-size:16px}
+ #idlePanel #idleInfo{margin-left:0;flex-basis:100%}
+ .idle-range{gap:11px;grid-template-columns:minmax(60px,1fr) 54px}
+}
+@media(max-height:760px){
+ .content.idle-open .deck{max-width:335px}
+ .content.idle-open .preview{padding-block:9px;margin-bottom:12px}
+ .idle-mode-bar,.idle-palette,.idle-slider,.idle-bottom{padding-block:10px}
+ .idle-range{margin-top:6px}
+ .idle-swatches{margin-block:9px}
+ .idle-choice{padding-block:9px}
+}

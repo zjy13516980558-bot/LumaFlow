@@ -1,0 +1,43 @@
+/* MADE90 only. Keep the permission switch separate from Quick Scenes. */
+#gameToggle{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin:11px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);text-align:left}
+#gameToggle strong{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+#gameToggle svg{width:17px;height:17px;fill:none;stroke:#86b9ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#gameToggle small{display:block;color:#acbdd5;font-size:11px;line-height:1.55;margin-top:3px}
+#gameToggle .switch-track{background:#475771;transition:background .14s}
+#gameToggle .switch-track:after{transition:transform .14s}
+#gameToggle[aria-checked=true] .switch-track{background:#367cf5}
+#gameToggle[aria-checked=true] .switch-track:after{transform:translateX(13px)}
+#gameToggle[aria-checked=true] small{color:#85caff}
+#gameToggle[aria-busy=true]{cursor:progress}
+#gameToggle[aria-busy=true] small{color:#ffd193}
+#gameToggle:not(:disabled):hover strong{color:#abceff}
+#gameNotice{margin-top:7px;font-size:11px;line-height:1.55;word-break:break-word;color:#b9d6fe}
+#gameNotice.game-warning{color:#ffd398}
+#gameNotice[hidden]{display:none}
+#service[inert],#stopBtn[inert]{opacity:.6}
+.aside-bottom:has(#gameToggle){flex-shrink:0}
+@media(max-height:800px){
+ .shell aside:has(#gameToggle){padding-block:13px;}
+ aside:has(#gameToggle) .brand{margin-bottom:13px}
+ aside:has(#gameToggle) .picker{margin-bottom:8px}
+ aside:has(#gameToggle) nav{padding-bottom:12px}
+ aside:has(#gameToggle) .group{margin:11px 10px 5px}
+ aside:has(#gameToggle) .nav{padding:9px 12px}
+}
+@media(max-height:670px){
+ .shell aside:has(#gameToggle){padding-block:9px}
+ aside:has(#gameToggle) .brand{margin-bottom:8px}
+ aside:has(#gameToggle) .picker{padding:7px 9px}
+ aside:has(#gameToggle) #universalOpen{padding-block:6px}
+ aside:has(#gameToggle) .group{display:none}
+ aside:has(#gameToggle) nav{padding:6px 0;min-height:95px;overflow-y:auto;flex:1 1 auto;scrollbar-width:thin}
+ aside:has(#gameToggle) .nav{padding:5px 10px;margin-block:1px}
+ aside:has(#gameToggle) .aside-bottom{padding:9px}
+ aside:has(#gameToggle) #startupToggle,#gameToggle{padding-top:7px;margin-top:6px}
+ aside:has(#gameToggle) #service{margin-top:2px}
+}
+@media(max-height:510px){
+ .shell aside:has(#gameToggle) .brand{margin-bottom:4px}
+ aside:has(#gameToggle) .nav{padding-block:4px}
+ aside:has(#gameToggle) nav{padding-block:3px}
+}

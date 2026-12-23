@@ -1,0 +1,123 @@
+﻿本机构建环境和可用许可文件
+含构建工具。下列依赖不一定都包含在可执行程序中。
+
+Python 3.12.16
+  Python-LICENSE.txt
+
+altgraph 0.17.5
+  altgraph/01-LICENSE    LICENSE
+
+bottle 0.13.5
+  bottle/01-LICENSE    licenses/LICENSE
+
+cffi 2.1.1
+  cffi/01-LICENSE    licenses/LICENSE
+
+clr_loader 0.3.1
+  clr_loader/01-LICENSE    licenses/LICENSE
+
+comtypes 1.5.0
+  comtypes/01-LICENSE.txt    licenses/LICENSE.txt
+
+hidapi 0.15.0
+  hidapi/01-LICENSE-bsd.txt    licenses/LICENSE-bsd.txt
+  hidapi/02-LICENSE-gpl3.txt    licenses/LICENSE-gpl3.txt
+  hidapi/03-LICENSE-orig.txt    licenses/LICENSE-orig.txt
+  hidapi/04-LICENSE.txt    licenses/LICENSE.txt
+
+numpy 2.5.5
+  numpy/01-LICENSE.txt    licenses/LICENSE.txt
+  numpy/02-LICENSE.txt    licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt
+  numpy/03-COPYING    licenses/numpy/_core/src/common/pythoncapi-compat/COPYING
+  numpy/04-LICENSE    licenses/numpy/_core/src/highway/LICENSE
+  numpy/05-dragon4_LICENSE.txt    licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt
+  numpy/06-LICENSE.md    licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md
+  numpy/07-LICENSE    licenses/numpy/_core/src/umath/svml/LICENSE
+  numpy/08-LICENSE.md    licenses/numpy/fft/pocketfft/LICENSE.md
+  numpy/09-LICENSE.txt    licenses/numpy/linalg/lapack_lite/LICENSE.txt
+  numpy/10-LICENSE    licenses/numpy/ma/LICENSE
+  numpy/11-LICENSE.md    licenses/numpy/random/LICENSE.md
+  numpy/12-LICENSE.md    licenses/numpy/random/src/distributions/LICENSE.md
+  numpy/13-LICENSE.md    licenses/numpy/random/src/mt19937/LICENSE.md
+  numpy/14-LICENSE.md    licenses/numpy/random/src/pcg64/LICENSE.md
+  numpy/15-LICENSE.md    licenses/numpy/random/src/philox/LICENSE.md
+  numpy/16-LICENSE.md    licenses/numpy/random/src/sfc64/LICENSE.md
+  numpy/17-LICENSE.md    licenses/numpy/random/src/splitmix64/LICENSE.md
+
+openrgb-python 0.3.8
+  openrgb-python/01-LICENSE.md    LICENSE.md
+
+packaging 26.4
+  packaging/01-LICENSE    licenses/LICENSE
+  packaging/02-LICENSE.APACHE    licenses/LICENSE.APACHE
+  packaging/03-LICENSE.BSD    licenses/LICENSE.BSD
+
+pefile 2024.8.26
+  pefile/01-LICENSE    LICENSE
+
+pillow 13.0.0
+  pillow/01-LICENSE    licenses/LICENSE
+
+proxy_tools 0.1.0
+  安装包未提供单独的许可文件，元数据标注为 MIT
+
+psutil 7.2.2
+  psutil/01-LICENSE    LICENSE
+
+PyAudioWPatch 0.2.12.9
+  PyAudioWPatch/01-LICENSE.txt    licenses/LICENSE.txt
+
+pycaw 20260927
+  pycaw/01-LICENSE    licenses/LICENSE
+
+pycparser 3.12
+  pycparser/01-LICENSE    licenses/LICENSE
+
+pyinstaller 6.22.3
+  pyinstaller/01-COPYING.txt    licenses/COPYING.txt
+
+pyinstaller-hooks-contrib 2026.11
+  pyinstaller-hooks-contrib/01-LICENSE    licenses/LICENSE
+
+pythonnet 3.2.1
+  pythonnet/01-AUTHORS.md    licenses/AUTHORS.md
+  pythonnet/02-LICENSE    licenses/LICENSE
+
+pywebview 6.2.1
+  pywebview/01-LICENSE    licenses/LICENSE
+
+pywin32-ctypes 0.2.3
+  pywin32-ctypes/01-LICENSE.txt    LICENSE.txt
+
+setuptools 84.2.1
+  setuptools/01-LICENSE    licenses/LICENSE
+
+typing_extensions 4.16.0
+  typing_extensions/01-LICENSE    licenses/LICENSE
+
+winrt-runtime 4.2.1
+  winrt-runtime/01-LICENSE    licenses/LICENSE
+
+winrt-Windows.Devices.Enumeration 4!10.0.28000.3231
+  winrt-Windows.Devices.Enumeration/01-LICENSE    licenses/LICENSE
+
+winrt-Windows.Devices.Lights 4!10.0.28000.3231
+  winrt-Windows.Devices.Lights/01-LICENSE    licenses/LICENSE
+
+winrt-Windows.Foundation 4!10.0.28000.3231
+  winrt-Windows.Foundation/01-LICENSE    licenses/LICENSE
+
+winrt-Windows.Foundation.Collections 4!10.0.28000.3231
+  winrt-Windows.Foundation.Collections/01-LICENSE    licenses/LICENSE
+
+winrt-Windows.Foundation.Numerics 4!10.0.28000.3231
+  winrt-Windows.Foundation.Numerics/01-LICENSE    licenses/LICENSE
+
+winrt-Windows.Storage.Streams 4!10.0.28000.3231
+  winrt-Windows.Storage.Streams/01-LICENSE    licenses/LICENSE
+
+winrt-Windows.System 4!10.0.28000.3231
+  winrt-Windows.System/01-LICENSE    licenses/LICENSE
+
+winrt-Windows.UI 4!10.0.28000.3231
+  winrt-Windows.UI/01-LICENSE    licenses/LICENSE

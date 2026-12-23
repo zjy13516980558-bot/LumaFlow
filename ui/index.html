@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>光序 · LumaFlow</title>
+<style>/* APP_CSS */</style></head>
+<body><div id="shell">
+<aside id="side"><div class="railTop pywebview-drag-region"><div id="traffic">
+<button class="red" title="关闭窗口" aria-label="关闭窗口" data-do="close"></button>
+<button class="yellow" title="最小化" aria-label="最小化" data-do="min"></button>
+<button class="green" title="缩放窗口" aria-label="缩放窗口" data-do="max"></button></div>
+<div class="lumaName" aria-label="光序 LumaFlow"><svg aria-hidden="true" viewBox="0 0 69 69" width="23" height="23" class="lumaMark">
+<defs><linearGradient id="lfGlass" x1="0" x2="0.9" y1="0.05" y2="0.72"><stop stop-color="#008bd6"/><stop offset=".47" stop-color="#5664f7"/><stop offset="1" stop-color="#ce50bb"/></linearGradient></defs>
+<path d="M8.5 6.5V52.6 M21.5 20.5V63.4 M34.5 29V57 M47.5 21.5V42.8 M60.5 12.4V33.7" fill="none" stroke="url(#lfGlass)" stroke-width="9" stroke-linecap="round"/>
+</svg><b>光序</b><span>LumaFlow</span></div></div>
+<div id="deviceMenu"></div><nav id="navigation" aria-label="灯光设置"></nav><footer id="lower"></footer></aside>
+<div class="main"><div class="top"><div class="title pywebview-drag-region"><h1 id="pageTitle">灯光总览</h1><span id="saveHint" aria-live="polite"></span></div><div id="tools"></div></div>
+<div id="flow"><div id="stack">
+<section id="studio"><div class="scene">
+<div class="bar"><div class="indicator" id="stateLine"></div><div id="previewMode"></div></div>
+<div id="boardBox"><canvas id="board" aria-label="键盘灯光预览，点击按键可试播，编辑图层时可拖动选区" role="img"></canvas><div id="keyTip" hidden></div></div>
+<div id="stageFoot"></div>
+</div><div id="levels"></div></section>
+<div id="options"></div><div id="bottomSpace"></div></div></div>
+</div></div>
+<div id="startup" role="status"><div class="spinner"></div>正在读取灯光设置</div>
+<div id="tip" role="status" aria-live="polite" hidden></div><div id="popup" hidden></div><div id="veil" hidden></div>
+<script>
+window.panelStage=function(t){const el=document.querySelector('#startup');if(!el.hidden)el.lastChild.textContent=t};
+window.addEventListener('error',function(e){if(!document.querySelector('#startup').hidden)window.panelStage('界面加载失败 · '+String(e.message||'资源').slice(0,120)+' · '+e.lineno)});
+window.addEventListener('unhandledrejection',function(e){if(!document.querySelector('#startup').hidden)window.panelStage('连接失败 · '+String(e.reason||'桌面组件').slice(0,120))});
+window.panelStage('正在初始化界面');
+</script>
+<script>(function(){
+/* APP_JS */
+})();</script></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' data:;style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>光序 · LumaFlow 使用说明</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1d1d1f;background:#f5f5f7;font:16px/1.74 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI",sans-serif}main,footer,header{width:min(1024px,92%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:23px 0;border-bottom:1px solid #d8dade}nav a{margin-left:16px}a{color:#0865c3;text-decoration:none}a:hover{text-decoration:underline}.intro{padding:38px 0 26px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1px;line-height:1.25;margin:6px 0 14px}h2{font-size:25px;margin:26px 0 14px}h3{font-size:18px;margin-bottom:8px}.sub,figcaption,footer{color:#61646d;font-size:14px}p{max-width:820px}.image{display:block;width:100%;border:1px solid #dadce3;border-radius:19px;box-shadow:0 9px 26px #2426430e}figcaption{padding:10px 0;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,.rows{background:#fff;border-radius:20px;padding:24px}.rows{padding:8px 24px}article p,.rows p{font-size:15px;color:#3e4149}.rows div{display:grid;grid-template-columns:145px 1fr;gap:12px;padding:17px 0}.rows div+div{border-top:1px solid #e7e7eb}.rowtop{display:flex;justify-content:space-between;align-items:center}.samples{display:flex;gap:9px}.samples i{display:block;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#ffffff85,transparent 50%),var(--color);box-shadow:inset 0 0 0 1px #0000000a}footer{margin:30px auto 0;padding:22px 0 48px;border-top:1px solid #dedfe3}code{font-family:Consolas,monospace;word-break:break-all;font-size:.95em}.tip{color:#1c5c92;background:#e7f1fe;border-radius:14px;padding:15px 20px;margin-top:14px;font-size:15px}section{scroll-margin-top:18px}@media(max-width:720px){.grid{grid-template-columns:1fr}.rows div{grid-template-columns:1fr;gap:5px}header{font-size:13px}nav a{margin-left:8px}.intro{padding-top:25px}.samples i{width:15px;height:15px}article{padding:19px}.image{border-radius:10px}}@media print{body{background:white}header nav,.samples{display:none}article,.rows div,figure,h2{break-inside:avoid}figure img{width:80%!important;margin:auto}h2{break-after:avoid}}
+</style></head>
+<body>
+<header><b>光序 · LumaFlow</b><nav><a href="#hardware">键盘</a><a href="#design">调灯</a><a href="#control">切换控制</a><a href="#files">迁移</a></nav></header>
+<main>
+<div class="intro"><div class="sub">LumaFlow　/　Windows x64　/　0.3.0</div>
+<h1>让键盘从按下的位置亮起来</h1>
+<p>完整解压后运行 <code>LumaFlow.exe</code>。左上角只列出已连接的原生键盘。点击「所有键盘」查看其他设备或试用配列演示。要控制实物，选中键盘后点击「启动灯效」。</p></div>
+<figure><img class="image" alt="通用模式下的 87 键配列与双环回声" src="通用键盘.png" width="1248" height="970" style="height:auto"><figcaption>配列演示只在当前窗口运行。点击上方键帽可在对应位置试播。</figcaption></figure>
+<section id="hardware"><h2>连接与校准</h2><div class="rows">
+<div><b>选择接口</b><p>MADE90 和 G610 可选原生模式。其他键盘支持 Windows 动态照明时，允许系统和应用控制灯光。也可以在已安装的 OpenRGB 中开启本机 SDK 服务器，使用默认的 6742 端口。请为同一把键盘选一个接口。</p></div>
+<div><b>识别布局</b><p>光序利用键盘上报的物理坐标、键名或灯珠矩阵匹配键位。可按 ANSI、ISO 等 15 种配列演示，键数相近时可自行复核。只有颜色控制的 VIA 通道只提供整板调色。未开放兼容接口的键盘暂时无法控制。</p></div>
+<div><b>逐灯校准</b><p>打开「布局校准」，点预览中的灯珠。启动灯效后可点「点亮 3 秒」确认实物位置，再点「按键绑定」并按下对应键。还可修改横、纵坐标，或使用配列图绑定按键。点「保存校准」后按设备单独记忆。</p></div>
+<div><b>权限与范围</b><p>通用设备使用普通权限监听本机键盘与鼠标，仅保存灯光和校准设置。管理员权限窗口可能无法触发。单次接管一把通用键盘，首页可套用 MADE90 的配色、底光、互动和音乐。缺少完整位置时先显示整板脉冲或底光。</p></div>
+</div></section>
+<figure><img class="image" src="布局校准.png" width="1248" height="970" style="height:auto" alt="在布局校准中选中第一颗灯并绑定按键"><figcaption>蓝框标识选中的灯珠。布局变化后请重新确认映射。</figcaption></figure>
+<section><h2>十种底光</h2><p>常亮、呼吸、潮汐流光、极光漫游、星河微闪、湖心涟漪、心跳双拍、晨昏渐变、彗星穿梭和云雾浮动。底光独立运行，按键与点击在上方叠加。想让水波更明显，试试 20% 亮度、6% 明暗幅度和 9 秒循环的「极光漫游」。</p></section>
+<figure><img class="image" src="动态底光.png" width="1248" height="970" style="height:auto" alt="常亮、呼吸和八种新底光"><figcaption>点选卡片即可更换底光。开启「自动搭配副色」时，副色会随底色改变。</figcaption></figure>
+<section id="design"><div class="rowtop"><h2>调出自己的灯光</h2><div class="samples" aria-hidden="true"><i style="--color:#9A72FF"></i><i style="--color:#25E3AB"></i><i style="--color:#31D7FF"></i><i style="--color:#FF79AE"></i><i style="--color:#FFAD42"></i><i style="--color:#3CA8FF"></i></div></div>
+<div class="grid">
+<article><h3>换配色，不用重新调参数</h3><p>总览中点一张配色卡即可切换。想完整恢复某套灯效，请在「方案库」选择对应的方案。调整满意后，点「存为方案」或按 Ctrl+S。Ctrl+Z 撤销，Ctrl+Y 重做。</p></article>
+<article><h3>让底光轻一点</h3><p>在「底光与灯带」调亮度、呼吸周期和幅度。原来的樱花粉底光是 14%，每 5 秒呼吸一次。想单独换底色，可以关掉「跟随互动配色」。</p></article>
+<article><h3>试试六种新互动</h3><p>双环回声会推开两道波纹，潮汐回弹会往回收，菱形扩散会向四个方向展开。花瓣绽放、螺旋光臂和星火飞散各有不同轨迹。速度越低，扩散越慢。鼠标可以选「跟随键盘」或单独选择样式。</p></article>
+<article><h3>给部分按键加一层光</h3><p>在「图层与素材」选择一层，再点「逐键上色」和「开始绘制」。按住左键划过键盘可上色，右键擦除。可以单独控制键区和 201 颗灯带灯珠。</p></article>
+<article><h3>跟随音乐或屏幕</h3><p>在「音乐律动」中选频谱、扩散等效果。在「图层与素材」选一层，点「屏幕取色」再确认启用。关闭面板或交给 Hive 时停止取色。再次使用需重新开启。</p></article>
+<article><h3>导入自己的图</h3><p>进入「图层与素材」，选一层，点「图片与 GIF」和「导入素材」，支持 PNG、JPG、GIF、WebP 和 BMP。单个文件不超过 48 MB，动图最多取 240 帧。导入后可在图层中调缩放与位置。</p></article>
+</div><div class="tip">「试播」模拟屏幕上的触发动作。修改参数依然会保存，如果本软件正在控制键盘，修改也会应用到键盘上。</div></section>
+<section id="control"><h2>MADE90 与游戏模式、Hive 的切换</h2><div class="rows">
+<div><b>从旧版升级</b><p>首次打开光序会导入旧独立版 0.2.0 或 0.1.0 的设置、素材和方案，后续分别保存。右上角出现「切换到新版」时，点击并根据需要选择「保持游戏模式」。取消 Windows 授权时原灯效会继续。</p></div>
+<div><b>进入游戏</b><p>打开左下角「游戏模式」。Windows 询问时，请核对程序为独立版目录中的 <code>MADE90-Game.exe</code>。只提升灯效后台的权限。关闭同一开关即可回到普通权限。快捷场景「键鼠联动」只调整灯光。</p></div>
+<div><b>用官方功能</b><p>点「交给 Hive」释放键盘并打开本机官方驱动。在 Hive 中使用官方 AI 生成、特定游戏事件或板载设置。用完点「切回本软件」。若 Hive 的同步输出仍在运行，先关闭该同步，独立版会自动接回。交接期间会保留已授权的游戏模式。</p></div>
+<div><b>开机自启动</b><p>如需登录后自动点亮 MADE90，在它的「设置」中打开「开机自启动」。光序会以普通权限启动灯效后台。重启后如需游戏模式，请手动开启并确认 Windows 授权。</p></div>
+<div><b>停止灯效</b><p>仅关闭面板时，已启动的灯效会继续运行。要释放设备，请先点「停止灯效」。请避免不同灯控同时写入同一把键盘。</p></div>
+</div></section>
+<section id="files"><h2>备份与迁移</h2><div class="rows">
+<div><b>便携版</b><p>解压整个 Windows x64 压缩包，打开 <code>LumaFlow.exe</code>。须保留同目录文件，系统需要 WebView2 运行时。此版本是本机未签名构建，未打包厂商驱动或游戏插件。</p></div>
+<div><b>十套示例灯效</b><p>在 MADE90 的「方案库」中点「导入」，从「灯效方案」选择 <code>.light</code> 文件，例如「00 极光漫游 · 粉紫水波」。导入会应用当前效果，点「存为方案」可保留到本机方案库。其他逐灯键盘可直接在「底光模式」和「键鼠互动」里选择效果。</p></div>
+<div><b>程序与设置</b><p>光序在 <code>%LOCALAPPDATA%\Lighting Desktop</code> 按用户保存配置。转发包不包含发送者的设备识别记录，也不会复制开机启动项。详细说明见使用说明.md，本机命令见 AI-API.md。</p></div>
+</div></section>
+</main><footer>2026 年 12 月 23 日　·　基于耀感灯控 2.0 的独立版本　·　GPL-3.0</footer>
+</body></html>

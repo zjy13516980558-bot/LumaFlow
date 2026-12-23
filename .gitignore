@@ -1,0 +1,36 @@
+# Local Python and UI development
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Build products and local previews
+/build/
+/dist/
+/preview/
+/export/
+/MADE90-Lighting.spec
+/MADE90-Game.spec
+/G610-Lighting.spec
+*.zip
+*.log
+*.bak
+*.pfx
+*.pem
+*.key
+
+# Machine-specific configuration
+/scene.json
+/library.json
+/appearance.json
+/generic/
+/made90-v*/

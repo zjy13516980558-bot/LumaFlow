@@ -1,0 +1,5 @@
+# Keep source bytes identical to the source archive bundled in the Windows release.
+* -text
+*.png binary
+*.ico binary
+*.light binary
