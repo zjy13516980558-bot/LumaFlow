@@ -2,7 +2,7 @@
 
 让光从你按下的那颗键开始，向外荡开。光序是一款 Windows 键盘灯控软件，可以让底光缓缓流动，同时用按键、鼠标点击和音乐驱动灯效。
 
-**[下载 Windows x64 免安装版 · 0.3.0](https://github.com/zjy13516980558-bot/LumaFlow/releases/download/v0.3.0/LumaFlow-0.3.0-Windows-x64.zip)**　 · 　[发行说明与校验值](https://github.com/zjy13516980558-bot/LumaFlow/releases/tag/v0.3.0)　 · 　[使用指南](使用说明.md)　 · 　[构建与测试](开发说明.md)
+**[下载 Windows x64 免安装版 · 0.3.1](https://github.com/zjy13516980558-bot/LumaFlow/releases/download/v0.3.1/LumaFlow-0.3.1-Windows-x64.zip)**　 · 　[发行说明与校验值](https://github.com/zjy13516980558-bot/LumaFlow/releases/tag/v0.3.1)　 · 　[使用指南](使用说明.md)　 · 　[构建与测试](开发说明.md)
 
 ![光序的灯光总览，展示 MADE90 键盘预览、六组互动配色和独立的键鼠开关](docs/总览预览.png)
 
@@ -56,13 +56,15 @@
 
 ## 权限和退出方式
 
-- 首次运行使用普通权限。仅在 MADE90 需要响应高权限程序里的键鼠操作时，才需要打开「游戏模式」。Windows 将询问是否允许 **MADE90-Game.exe** 提权。关闭开关即可恢复普通权限。
+- 解压到新文件夹，双击 **LumaFlow.exe** 即可。0.3.1 会在载入面板前处理启动程序传来的管理员权限，启动灯效、接管旧版和开机点亮都使用普通权限。无需修改 Windows 安全设置。
+- 需要 MADE90 在高权限游戏里响应键鼠时，打开左下角的「游戏模式」。只有这一步会由光序请求 Windows 授权 **MADE90-Game.exe**。取消授权会保留原灯效，关闭开关会切回普通后台。
+- 如果主动选择了「以管理员身份运行」或 Windows 策略强制提升，系统可能在光序启动前先询问。直接双击新解压目录中的主程序即可，旧版快捷方式仍会指向旧文件。
 - 「屏幕取色」需要主动开启并确认，关闭面板后停止取色。设置、校准与方案保存在本机的 `%LOCALAPPDATA%\Lighting Desktop`。
 - 关闭窗口后已启动的灯效继续运行。要释放设备，请点「停止灯效」。需要使用 Hive 的官方专有功能时，选择「交给 Hive」，用完点「切回本软件」。
-- 发行包未经代码签名。可下载同一版本的 [SHA256SUMS.txt](https://github.com/zjy13516980558-bot/LumaFlow/releases/download/v0.3.0/SHA256SUMS.txt)，在下载目录运行以下命令核对压缩包。
+- 发行包未经代码签名。可下载同一版本的 [SHA256SUMS.txt](https://github.com/zjy13516980558-bot/LumaFlow/releases/download/v0.3.1/SHA256SUMS.txt)，在下载目录运行以下命令核对压缩包。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\LumaFlow-0.3.0-Windows-x64.zip
+Get-FileHash -Algorithm SHA256 .\LumaFlow-0.3.1-Windows-x64.zip
 ```
 
 ## 参与开发

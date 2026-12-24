@@ -8,12 +8,12 @@ root=Path(SPECPATH)
 datas=d+[(str(root/'ui'),'ui'),(str(root/'assets'/'app.ico'),'assets'),
  (str(root/'backend'/'panel'/'lamps.json'),'panel'),(str(root/'backend'/'panel'/'palettes.json'),'panel'),
  (str(root/'backend'/'g610'/'panel'/'lamps.json'),'g610/panel')]
-a=Analysis([str(root/'backend'/'desktop_main.py')],pathex=[str(root/'backend'),str(root/'backend'/'g610')],
+a=Analysis([str(root/'backend'/'desktop_entry.py')],pathex=[str(root/'backend'),str(root/'backend'/'g610')],
  binaries=b,datas=datas,hiddenimports=h,hookspath=[],hooksconfig={},runtime_hooks=[],excludes=[],noarchive=False,optimize=0)
 pyz=PYZ(a.pure)
 def exe(name,console):
     return EXE(pyz,a.scripts,[],exclude_binaries=True,name=name,debug=False,bootloader_ignore_signals=False,strip=False,upx=False,
-               console=console,disable_windowed_traceback=False,argv_emulation=False,target_arch=None,codesign_identity=None,
+               console=console,uac_admin=False,disable_windowed_traceback=False,argv_emulation=False,target_arch=None,codesign_identity=None,
                entitlements_file=None,icon=str(root/'assets'/'app.ico'),version=str(root/'assets'/'version.txt'))
 main=exe('LumaFlow',False)
 command=exe('LightingCtl',True)

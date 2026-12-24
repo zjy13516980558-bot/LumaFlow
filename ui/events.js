@@ -191,8 +191,8 @@ async function primary(){
  if(isMono())return deviceOp('mono');
  if(other()){
    const gamer=oldGame(),name=previousName();
-   const yes=await modal({title:previous()?'切换到新版灯光控制？':'切换到本软件？',description:gamer?name+'正在使用游戏模式。选择「保持游戏模式」后，请确认 Windows 的 MADE90-Game.exe 授权。取消时原灯效会继续。':'将由新版接管键盘，保留'+name+'的配置和开机设置。',ok:gamer?'保持游戏模式':'切换',extra:gamer?'普通权限':false});
-   if(yes)await deviceOp(yes==='extra'||!gamer?'take':'takeGame');
+   const yes=await modal({title:previous()?'切换到新版灯光控制？':'切换到本软件？',description:gamer?name+'正在使用游戏模式。切换后光序将使用普通权限，游戏模式会关闭。需要时可在左下角重新开启。':'将由新版接管键盘，保留'+name+'的配置和开机设置。',ok:'切换'});
+   if(yes)await deviceOp('take');
    return
  }
  if(handed())return deviceOp('start');
@@ -273,7 +273,7 @@ async function act(btn,e){
  if(a==='keycap'){
    S.keycap=S.keycap==='dark'?'light':'dark';savePrefs();setBoard();body();return
  }
- if(a==='credits')return modal({title:'光序 · LumaFlow 0.3.0',description:'基于 Yaolo86 的 Yaogan Lighting Studio 2.0.0 和本机灯效扩展开发，采用 GPL-3.0 许可。\\n\\n灯效由本软件实时生成。官方 AI、游戏事件和板载功能通过本机 MelGeek Hive 操作。\\n\\n安装目录包含许可证、第三方库说明和本地控制接口文档。'.replaceAll('\\n','\n'),ok:'知道了'});
+ if(a==='credits')return modal({title:'光序 · LumaFlow 0.3.1',description:'基于 Yaolo86 的 Yaogan Lighting Studio 2.0.0 和本机灯效扩展开发，采用 GPL-3.0 许可。\\n\\n灯效由本软件实时生成。官方 AI、游戏事件和板载功能通过本机 MelGeek Hive 操作。\\n\\n安装目录包含许可证、第三方库说明和本地控制接口文档。'.replaceAll('\\n','\n'),ok:'知道了'});
  if(a==='testKey')return sample({key:mapKey()});
  if(a==='testMouse')return sample({button:value(vp('mouse_buttons'))==='right'?'right':'left'});
  if(a==='testBeat')return sample({beat:true});

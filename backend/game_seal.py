@@ -1,3 +1,3 @@
 # Generated from the two matching renderer builds.
-GAME_DIGEST = "e97a71644cf8f1292b6ed01c68c25e994e600dc73d254d4afd0fc38fc3ee5e98"
-NORMAL_DIGEST = "bb3632476d63fa8f5259477f2b543ec237b431db1524a23aa17cedff1c300af2"
+GAME_DIGEST = "8f0ca10f423faf66b3adfd220ce3d55350fe25e5aaf14e1a1cddba54b2f28a9d"
+NORMAL_DIGEST = "8ad901c0e2b18baed8c0c0dd7173fb605ff6cba53eaf020390ec5da78e031b09"

@@ -58,6 +58,29 @@ pefile 2024.8.26
 pillow 13.0.0
   pillow/01-LICENSE    licenses/LICENSE
 
+pip 26.3
+  pip/01-AUTHORS.txt    licenses/AUTHORS.txt
+  pip/02-LICENSE.txt    licenses/LICENSE.txt
+  pip/03-LICENSE.txt    licenses/src/pip/_vendor/cachecontrol/LICENSE.txt
+  pip/04-LICENSE    licenses/src/pip/_vendor/certifi/LICENSE
+  pip/05-LICENSE.txt    licenses/src/pip/_vendor/distlib/LICENSE.txt
+  pip/06-LICENSE    licenses/src/pip/_vendor/distro/LICENSE
+  pip/07-LICENSE.md    licenses/src/pip/_vendor/idna/LICENSE.md
+  pip/08-COPYING    licenses/src/pip/_vendor/msgpack/COPYING
+  pip/09-LICENSE    licenses/src/pip/_vendor/packaging/LICENSE
+  pip/10-LICENSE.APACHE    licenses/src/pip/_vendor/packaging/LICENSE.APACHE
+  pip/11-LICENSE.BSD    licenses/src/pip/_vendor/packaging/LICENSE.BSD
+  pip/12-LICENSE    licenses/src/pip/_vendor/pkg_resources/LICENSE
+  pip/13-LICENSE    licenses/src/pip/_vendor/platformdirs/LICENSE
+  pip/14-LICENSE    licenses/src/pip/_vendor/pygments/LICENSE
+  pip/15-LICENSE    licenses/src/pip/_vendor/pyproject_hooks/LICENSE
+  pip/16-LICENSE    licenses/src/pip/_vendor/requests/LICENSE
+  pip/17-LICENSE    licenses/src/pip/_vendor/resolvelib/LICENSE
+  pip/18-LICENSE    licenses/src/pip/_vendor/rich/LICENSE
+  pip/19-LICENSE    licenses/src/pip/_vendor/tomli/LICENSE
+  pip/20-LICENSE    licenses/src/pip/_vendor/truststore/LICENSE
+  pip/21-LICENSE.txt    licenses/src/pip/_vendor/urllib3/LICENSE.txt
+
 proxy_tools 0.1.0
   安装包未提供单独的许可文件，元数据标注为 MIT
 

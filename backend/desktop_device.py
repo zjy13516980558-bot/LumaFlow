@@ -69,7 +69,9 @@ class Device:
     def change(self,action):
         if not self.lock.acquire(False):raise ValueError('正在交接，请稍后')
         try:
-            if sig.elevated():raise ValueError('请用普通权限运行面板')
+            # A last line of defence for command-line or legacy entry points.
+            # The desktop launcher normally reduces privileges before boot.
+            if sig.elevated():raise ValueError('当前进程权限过高，已停止本次操作。请从解压目录打开 LumaFlow.exe')
             state=owner()
             if action in ('handoff','pause'):return self._handoff(state,action=='handoff')
             if action=='stop':

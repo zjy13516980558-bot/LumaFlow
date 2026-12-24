@@ -15,7 +15,9 @@ def seal():
     run('-B','seal_build.py',str(Path('dist/MADE90-Lighting.exe').absolute()))
 def engines():
     build('MADE90-Lighting','desktop_runtime.py','--onefile')
-    build('MADE90-Game','game_entry.py','--onedir','--uac-admin')
+    # Only the explicit game-mode action requests runas. An accidental
+    # double-click of the helper exits quietly before the renderer loads.
+    build('MADE90-Game','game_entry.py','--onedir')
     seal()
 def g610():
     build('G610-Lighting','g610/g610_live.py','--onefile','--add-data','backend/g610/panel/lamps.json;g610/panel')

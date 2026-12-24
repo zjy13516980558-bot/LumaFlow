@@ -47,7 +47,7 @@ class GameController:
 
     def _normal_file(self):
         if self.root is None:
-            raise SwitchError('请在安装的耀感面板中使用游戏模式')
+            raise SwitchError('请从解压目录打开 LumaFlow.exe 使用游戏模式')
         exe = self.root / REGULAR_EXE
         if not exe.is_file() or file_digest(exe) != NORMAL_DIGEST:
             raise SwitchError('普通灯控文件已改变，未切换')
@@ -94,7 +94,7 @@ class GameController:
 
     def _change(self, enable):
         if sig.elevated():
-            return False, '请先以普通权限打开耀感面板'
+            return False, '当前进程权限过高，请从解压目录打开 LumaFlow.exe'
         was_on = sig.running()
         previous = sig.game_on()
         if previous == enable:

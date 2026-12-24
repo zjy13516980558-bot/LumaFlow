@@ -9,9 +9,9 @@
 <body>
 <header><b>光序 · LumaFlow</b><nav><a href="#hardware">键盘</a><a href="#design">调灯</a><a href="#control">切换控制</a><a href="#files">迁移</a></nav></header>
 <main>
-<div class="intro"><div class="sub">LumaFlow　/　Windows x64　/　0.3.0</div>
+<div class="intro"><div class="sub">LumaFlow　/　Windows x64　/　0.3.1</div>
 <h1>让键盘从按下的位置亮起来</h1>
-<p>完整解压后运行 <code>LumaFlow.exe</code>。左上角只列出已连接的原生键盘。点击「所有键盘」查看其他设备或试用配列演示。要控制实物，选中键盘后点击「启动灯效」。</p></div>
+<p>完整解压到新文件夹，双击 <code>LumaFlow.exe</code>。面板会自动处理继承的管理员权限，无需修改系统设置。左上角只列出已连接的原生键盘。点击「所有键盘」查看其他设备或试用配列演示。要控制实物，选中键盘后点击「启动灯效」。</p></div>
 <figure><img class="image" alt="通用模式下的 87 键配列与双环回声" src="通用键盘.png" width="1248" height="970" style="height:auto"><figcaption>配列演示只在当前窗口运行。点击上方键帽可在对应位置试播。</figcaption></figure>
 <section id="hardware"><h2>连接与校准</h2><div class="rows">
 <div><b>选择接口</b><p>MADE90 和 G610 可选原生模式。其他键盘支持 Windows 动态照明时，允许系统和应用控制灯光。也可以在已安装的 OpenRGB 中开启本机 SDK 服务器，使用默认的 6742 端口。请为同一把键盘选一个接口。</p></div>
@@ -32,7 +32,7 @@
 <article><h3>导入自己的图</h3><p>进入「图层与素材」，选一层，点「图片与 GIF」和「导入素材」，支持 PNG、JPG、GIF、WebP 和 BMP。单个文件不超过 48 MB，动图最多取 240 帧。导入后可在图层中调缩放与位置。</p></article>
 </div><div class="tip">「试播」模拟屏幕上的触发动作。修改参数依然会保存，如果本软件正在控制键盘，修改也会应用到键盘上。</div></section>
 <section id="control"><h2>MADE90 与游戏模式、Hive 的切换</h2><div class="rows">
-<div><b>从旧版升级</b><p>首次打开光序会导入旧独立版 0.2.0 或 0.1.0 的设置、素材和方案，后续分别保存。右上角出现「切换到新版」时，点击并根据需要选择「保持游戏模式」。取消 Windows 授权时原灯效会继续。</p></div>
+<div><b>从旧版升级</b><p>0.3.1 沿用 0.3.0 的设置和方案，首次从 0.2.0 或 0.1.0 升级时会导入原有资料。点击右上角「切换到新版」会用普通权限接管灯效。如需游戏模式，请另行开启。</p></div>
 <div><b>进入游戏</b><p>打开左下角「游戏模式」。Windows 询问时，请核对程序为独立版目录中的 <code>MADE90-Game.exe</code>。只提升灯效后台的权限。关闭同一开关即可回到普通权限。快捷场景「键鼠联动」只调整灯光。</p></div>
 <div><b>用官方功能</b><p>点「交给 Hive」释放键盘并打开本机官方驱动。在 Hive 中使用官方 AI 生成、特定游戏事件或板载设置。用完点「切回本软件」。若 Hive 的同步输出仍在运行，先关闭该同步，独立版会自动接回。交接期间会保留已授权的游戏模式。</p></div>
 <div><b>开机自启动</b><p>如需登录后自动点亮 MADE90，在它的「设置」中打开「开机自启动」。光序会以普通权限启动灯效后台。重启后如需游戏模式，请手动开启并确认 Windows 授权。</p></div>

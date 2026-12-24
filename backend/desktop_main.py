@@ -246,8 +246,8 @@ def cli():
         return 0
     except Exception as e:print(json.dumps(dict(version=3,ok=False,error=str(e)[:200])));return 1
 
-def main():
-    if Path(sys.executable).stem.lower()=='lightingctl' or '--cli' in sys.argv:
+def main(*, force_panel=False):
+    if not force_panel and (Path(sys.executable).stem.lower()=='lightingctl' or '--cli' in sys.argv):
         if '--cli' in sys.argv:sys.argv.remove('--cli')
         return cli()
     ctypes.windll.user32.SetProcessDPIAware()
@@ -273,4 +273,6 @@ def main():
     webview.start(gui='edgechromium',icon=str(asset_root()/'assets'/'app.ico'),private_mode=True)
     return 0
 
-if __name__=='__main__':sys.exit(main())
+if __name__=='__main__':
+    from desktop_entry import main as start_desktop
+    sys.exit(start_desktop())

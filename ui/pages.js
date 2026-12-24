@@ -234,7 +234,7 @@ function settings(){
  (isMade()?group('当前灯效',
  row('从磁盘重新载入',button('重新载入','reload','refresh','btn'),'使用本软件的本地命令行修改后可在此刷新。')+
  row('恢复初始灯效',button('恢复','defaults','','btn stop'),'保留已保存的方案、素材和耀感的原始数据。')):'')+
- group('关于',row('光序 · LumaFlow',button('查看开源说明','credits','info','btn'),'Windows · 0.3.0　基于耀感灯控 2.0 的多品牌键盘灯控。'))+
+ group('关于',row('光序 · LumaFlow',button('查看开源说明','credits','info','btn'),'Windows · 0.3.1　基于耀感灯控 2.0 的多品牌键盘灯控。'))+
  note('仅在本机运行。关闭窗口时，屏幕取色停止，已启动的其他灯效仍可继续。')
 }
 function body(reset=false){

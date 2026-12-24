@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),p=require('node:path'),assert=require('node:assert/strict');
 const {spawn}=require('node:child_process'),{createInterface}=require('node:readline'),{pathToFileURL}=require('node:url');
 const isPreview=process.argv.includes('preview');
-const py=spawn(p.resolve('venv/Scripts/python.exe'),['-B','tools/offline.py',...(isPreview?['--preview']:[])],{stdio:['pipe','pipe','inherit'],windowsHide:true});
+const py=spawn(process.env.LUMAFLOW_PYTHON||p.resolve('venv/Scripts/python.exe'),['-B','tools/offline.py',...(isPreview?['--preview']:[])],{stdio:['pipe','pipe','inherit'],windowsHide:true});
 const wait=[];let errs=[];
 createInterface({input:py.stdout}).on('line',line=>{const cb=wait.shift();try {const r=JSON.parse(line);cb?.(r)}catch(ex){console.log(line);process.exitCode=1}});
 const call=(op,payload={})=>new Promise(resolve=>{wait.push(resolve);py.stdin.write(JSON.stringify([op,payload])+'\n')});
@@ -15,7 +15,9 @@ async function main(){
  page.on('console',msg=>{if(msg.type()==='error')console.log('console',msg.text())});
  await page.route(/^https?:/,route=>route.abort());
  let nativeLinks=null;
+ const outputs=[];
  await page.exposeFunction('editorCall',async(op,arg)=>{
+   if(op==='output')outputs.push(arg.op);
    const r=await call(op,arg);if(!r.ok)errs.push(op+':'+r.message);
    if(r.ok&&op==='status'&&nativeLinks){
      r.result.connected=nativeLinks[0];r.result.mono.present=nativeLinks[1]
@@ -71,7 +73,7 @@ async function main(){
    if(process.argv.includes('menu'))return
  }
  if(process.argv.includes('views')){
-   await click('power');await page.locator('#confirm').click();await page.waitForFunction(()=>editorStatus().owner==='game'&&!S.busy);
+   await click('power');await page.locator('#confirm').click();await page.waitForFunction(()=>editorStatus().owner==='normal'&&!S.busy);
    await nav('interact');await page.waitForTimeout(3500);await click('motion','echo');await page.waitForTimeout(580);await shot('gestures');await check('gestures');
    await page.locator('[data-do="channel"][data-key="mouse"]').click();await shot('mouse');await check('mouse');
    await size(750,540);await shot('little');await check('small');
@@ -84,8 +86,18 @@ async function main(){
  const action=async (a,n)=>{await click(a,n);await page.waitForTimeout(130)};
  const option=async (a,n,k)=>page.locator('[data-do="'+a+'"][data-n="'+n+'"][data-key="'+k+'"]').first().click();
  const checkpoint=async (label)=>{await flush();console.log(label,await page.locator('#saveHint').textContent())};
+ assert.deepEqual(outputs,[],'opening the panel must not switch renderers');
  await click('power');await page.locator('#confirm').click();
- await page.waitForFunction(()=>editorStatus().owner==='game'&&!S.busy);await shot('active');
+ await page.waitForFunction(()=>editorStatus().owner==='normal'&&!S.busy);
+ assert.deepEqual(outputs,['take'],'ordinary takeover never requests elevation');
+ await click('power');await page.waitForFunction(()=>editorStatus().owner==='off'&&!S.busy);
+ await click('power');await page.waitForFunction(()=>editorStatus().owner==='normal'&&!S.busy);
+ assert.deepEqual(outputs,['take','stop','start']);
+ await click('game');
+ await page.waitForFunction(()=>editorStatus().owner==='game'&&!S.busy);
+ assert.deepEqual(outputs,['take','stop','start','on']);
+ console.log('Permissions: launch, regular takeover, stop, start, explicit game mode');
+ await shot('active');
  if(process.argv.includes('luma')){
    const waitFor=(f)=>page.waitForFunction(f);
    const tile=async id=>{await page.locator('.floorTile[data-key="'+id+'"]').click();await flush()};
